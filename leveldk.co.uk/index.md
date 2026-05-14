@@ -1,8 +1,14 @@
 # Quake 3 Level Design Tutorials
 
+This entire thing is copyrighted by leveldk.
+
 A series of tutorials covering the construction of a complete Quake 3 Arena level for both Deathmatch and Capture the Flag, using GTKRadiant 1.4.
 
-All map files and media are available in `dk_lmtut.pk3`.
+This is a copy of the tutorial originally found on [http://www.leveldk.co.uk/tutindex.htm](https://web.archive.org/web/20210616173621/http://www.leveldk.co.uk/tutindex.htm)
+
+It was created by leveldk but he no longer has his homepage online. Additionally, there was no contact information available. I have created a copy so it does not disappear if the new owner of the domain puts a `robots.txt` file on it.
+
+There is a "convert.py" file in this repo that was used to convert it from the Way Back Machine's result. That file is entirely vibe-coded.
 
 ## Tutorials
 
