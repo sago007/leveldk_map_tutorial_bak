@@ -1,8 +1,8 @@
 # 2 point clipping, brush work and basic patch work
 
-To begin we will cover the basics of clipping brushes. Clipping, or cutting brushes is the primary means of shaping geometry available to the level designer and therefore is perhaps the most important tool to get to grips with.
+To begin we will cover the basics of clipping brushes. Clipping, or cutting brushes, is the primary means of shaping geometry available to the level designer and therefore is perhaps the most important tool to get to grips with.
 
-As with most functions in the editor it is best to keep the grid snap as high as possible, once again keeping thing neatly aligned to the grid will save a lot of frustration. Lets get underway then. As illustrated in fig.1, draw out a brush. Size here isn't really an issue.
+As with most functions in the editor, it is best to keep the grid snap as high as possible. Once again, keeping things neatly aligned to the grid will save a lot of frustration. Let's get underway then. As illustrated in fig.1, draw out a brush. Size here isn't really an issue.
 
 ![clip1.jpg](images/clip1.jpg)
 
@@ -22,9 +22,9 @@ Now you have 2 choices, hit x to cancel the clip or enter to accept. If you hit 
 
 *fig.3*
 
-Easy isn't it! You can clip through multiple brushes stacked on top of each other too. Remember though, keep thing aligned to the grid!
+Easy isn't it! You can clip through multiple brushes stacked on top of each other too. Remember though, keep things aligned to the grid!
 
-Lets talk about using the clipper tool for building levels tidily and for optimal performance in game. Imagine you want to build a wall with a hole through it. Well you could do it as shown in fig. 4 below
+Let's talk about using the clipper tool for building levels tidily and for optimal performance in game. Imagine you want to build a wall with a hole through it. Well you could do it as shown in fig. 4 below
 
 ![hole1.jpg](images/hole1.jpg)
 
@@ -54,9 +54,9 @@ We will return to the subject of t-junction errors a little later when looking a
 
 *fig.7*
 
-Lets look at using curves or *patches.*
+Let's look at using curves or *patches.*
 
-Using curves to good effect can really make your level stand out but there are some things to be aware off. Firstly they are not solid like brushes, this means that you can't seal the world off from the void with them. If the the patch forms part of your outer wall you will need to fit  caulk brushes behind it to stop leaks (see fig.15) Use the caulk texture as it isn't drawn in game, hence eliminating over draw and any chance of z-fighting (where more than 1 texture is drawn in the same place, causing an ugly mess in game). Secondly, patches use up a lot of tris, very quickly. Having a lot of patches can cause your map to run slowly!
+Using curves effectively can really make your level stand out, but there are some things to be aware of. Firstly they are not solid like brushes, this means that you can't seal the world off from the void with them. If the the patch forms part of your outer wall you will need to fit  caulk brushes behind it to stop leaks (see fig.15) Use the caulk texture as it isn't drawn in game, hence eliminating over draw and any chance of z-fighting (where more than 1 texture is drawn in the same place, causing an ugly mess in game). Secondly, patches use up a lot of tris, very quickly. Having a lot of patches can cause your map to run slowly!
 
 Let's begin then.
 

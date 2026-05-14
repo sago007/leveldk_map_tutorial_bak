@@ -6,39 +6,39 @@ N.B. Since the advent of the skip shader the use of the hint brush has altered s
 
 We will now return to the simple box map we made in the first tutorial.
 
-Detail and structural brushes, so what exactly are they and how should we use them? Structural brushes are solid, they block vis and seal the world off from the void, detail brushes are solid in game, but as far as the compiler and game are concerned they do not block vis, nor can they seal the world off from the void. To make a brush detail, select it and press Ctrl m, to make a detail brush structural select it the press Ctrl shift s. By default all brushes are structural. Why should we worry about all this? Well, a complicated map could take a long time to compile vis. We can shorten the time it takes by making all the outer brushes that touch the void structural, and everything else that isn't needed for blocking vis into detail. If we make our rooms and corridors out of nicely rectangular structural brushes applying hint brushes is also much easier as the splits created by the hint brushes are not effected by detail brushes.
+Detail and structural brushes, so what exactly are they and how should we use them? Structural brushes are solid, they block vis and seal the world off from the void, Detail brushes are solid in-game, but as far as the compiler and game are concerned, they do not block vis, nor can they seal the world off from the void. To make a brush detail, select it and press Ctrl m, to make a detail brush structural select it the press Ctrl shift s. By default all brushes are structural. Why should we worry about all this? Well, a complicated map could take a long time to compile vis. We can shorten the time it takes by making all the outer brushes that touch the void structural, and everything else that isn't needed for blocking vis into detail. If we make our rooms and corridors out of nicely rectangular structural brushes applying hint brushes is also much easier as the splits created by the hint brushes are not effected by detail brushes.
 
 Below are two images of the room we are going to build, one shows the geometry with detail brushes, models and patches all turned on, the second shows the room with everything but structural brushes filtered off.
 
-N.B. toggle details on and off Ctrl d
+N.B. Toggle details on and off: Ctrl+D
 
-toggle structural on and off shift Ctrl d
+Toggle structural on and off: Shift+Ctrl+D
 
-toggle patches on and off  Ctrl p
+Toggle patches on and off: Ctrl+P
 
 ![detail1.jpg](images/detail1.jpg)
 
 ![detail2.jpg](images/detail2.jpg)
 
-Remember how in the first tutorial it was stressed how brushes shouldn't over lap? Well, with detail and structural brushes we can or even must break that rule! Here is another shot of the same room with detail and structural brushes both turned on. See how the caulk structural brushes are drawn on top of the detail brushes in many places? This doesn't matter, caulk isn't drawn in game.
+Remember how in the first tutorial it was stressed how brushes shouldn't over lap? Well, with detail and structural brushes we can or even must break that rule! Here is another shot of the same room with detail and structural brushes both turned on. See how the caulk structural brushes are drawn on top of the detail brushes in many places? This doesn't matter; caulk isn't drawn in-game.
 
 ![detail3.jpg](images/detail3.jpg)
 
-Examine the corridor below. The complex shape is all detail brushes. Buried in the walls and floor are simplified caulk structural brushes brushes. Vis only considers the simplified brushes. Because the caulk brushes are never drawn it is not necessary to worry about t-junction errors either. Structural brushes made from caulk can be slapped down quickly. Only the detail brushes with textured  faces, or structural brushes with textured faces need to be optimised in the way discussed in tutorial 2.
+Examine the corridor below. The complex shape is all detail brushes. Buried in the walls and floor are simplified caulk structural brushes. Vis only considers the simplified brushes. Because the caulk brushes are never drawn, it is not necessary to worry about t-junction errors either. Structural brushes made from caulk can be slapped down quickly. Only the detail brushes with textured faces, or structural brushes with textured faces, need to be optimised in the way discussed in tutorial 2.
 
 ![detail4.jpg](images/detail4.jpg)
 
 ![detail5.jpg](images/detail5.jpg)
 
-It is important that the caulk brushes do not stick out into the world, if they do and can be seen in game they may create visual distortion.
+It is important that the caulk brushes do not stick out into the world. If they do and can be seen in-game, they may create visual distortion.
 
-Having talked about *how* we are going to build now lets talk about *what.* The next stage in the building of our map is to come up with a layout. Deciding a layout depends on many things. In this case theme will not be an issue. In order to make the process as straight forward as possible I'm going for standard id Gothic, although later we will be using some custom textures and shaders. There are certain factors in layout we can not ignore. The level must be built with vis blocking in mind from the out set. The scale must be correct, average corridors would be 192 units in height and width. Let the texture sets be your guide, wall top and bottom trims are 32 or 64 units high, wall textures are 128 units high. The level must be playable for humans *and* bots. The level must be appealing and attractive whilst running smoothly and fun to play. Leading on from fun to play, there must be a high degree of connectivity between areas, with out losing control of vis. The classic Death Match level forms a closed circuit, whilst a CTF map consists of 2 normally identical bases with all routes in and out leading through a central 'choke point'.
+Having discussed *how* we are going to build, let's talk about *what*. The next stage in building our map is coming up with a layout. Deciding a layout depends on many things. In this case theme will not be an issue. To make the process as straightforward as possible, I'm going for standard id Gothic, although later we will be using some custom textures and shaders. There are certain factors in layout we cannot ignore. The level must be built with vis blocking in mind from the outset. The scale must be correct; average corridors would be 192 units in height and width. Let the texture sets be your guide: wall top and bottom trims are 32 or 64 units high, wall textures are 128 units high. The level must be playable for humans *and* bots. The level must be appealing and attractive, whilst running smoothly and being fun to play. Leading on from fun to play, there must be a high degree of connectivity between areas without losing control of vis. The classic Death Match level forms a closed circuit, whilst a CTF map consists of 2 normally identical bases with all routes in and out leading through a central 'choke point'.
 
-The brief for this level was to design a Death Match level that could easily be turned into a CTF map later. Hmmm. Not exactly mutually compatible, but lets get started!
+The brief for this level was to design a Death Match level that could easily be turned into a CTF map later. Hmm. Not exactly mutually compatible, but let's get started!
 
 To avoid problems later on it is vital to rough out a layout first. This is normally textured, roughly lit and items placed. Then the level is compiled and played. This is known as an alpha build. Problems can be identified and corrected before details have been added and fiddly brush work begun. This is what we are going to do next.
 
-Lets get to it then! The following are some in game shots from the alpha build. Fig.1 is the room we created in the first tutorial with some slight alteration that we can come to in a moment.
+Let's get to it then! The following are some in-game shots from the alpha build. Fig.1 is the room we created in the first tutorial with some slight alterations that we can discuss in a moment.
 
 ![alpha6.jpg](images/alpha6.jpg)
 
@@ -95,7 +95,7 @@ To alpha layout is included in the sample map .pk3, along with all the custom me
 
 If you open the map file and have a look around you will see many diamond shaped objects floating around in the air. These are point light ents (short for entities). Light ents act as sources of light. In Q3 light can be emitted from surfaces, such as skies, flames or textured brushes through the use of shader scripts (more on that later). The alternative method of  applying light to your level is through light ents. Perhaps *alternative* is the wrong word as in fact in nearly all cases levels are lit with a mix of shader based lighting and light ents. We have already used the entity menu in order to place an info_player_deathmatch in the level. Right click in the 2d window to bring up the entity menu once again. Scroll down to Light and select. A new light ent will appear along with a little box asking you to enter a value. As a rule of thumb lower values tend to be better in enclosed spaces, by lower I mean anything from 10 to 100. Higher numbers are fine but be careful. If lights are too bright textures become washed out and ugly, also if you place lights too close to walls, ceiling or floors this can result in spotting, where an obvious 'pool' of light appears with no apparent source. The value of lights can be adjusted at a latter date by selecting the ent and pressing n to bring up the entity editing window. In the main window look for the word (or *key*) *'light'*. To the right of *light* is a number value. Click on light and you will see the word light appear in the key text box and a number value appears in the value text box. Change the number and enter. GTK 1.4 shows the radius of emitted lights when a light ent is selected. This is quite a useful new tool, although not on a par with the real time lighting of Doom 3 in GTK 1.5. To change the colour of light emitted from a light ent, select it and press k. A colour chart will appear. Click on the colour you want and then OK. The ent should have changed colour. A word of warning, strong, highly coloured lighting looks terrible. Use coloured lights with care, to emphasis light emitted from flame for example, but let *subtlety* be your guide.
 
-The other points of interest in the alpha build are jump pads, teleporter and the pits of death. Lets look at each in turn.
+The other points of interest in the alpha build are jump pads, teleporters, and the pits of death. Let's look at each in turn.
 
 Firstly Jump Pads. In order to move from a lower level to a higher level quickly in Q3A jump pads are often used instead of stairs. To make a jump pad a trigger is needed to push the player into the air and a target is needed to indicate the direction of the push. Fig.7 shows the trigger. Select the common texture folder, then click on the yellow and white trigger texture. Draw out a brush from the trigger texture that sits on and above the floor, then with the brush still selected drop the entity menu (right click in the 2d window). Scroll down to trigger, then select trigger_push. Deselect. Your brush is now a trigger_push entity. The jump pad now requires a target. Some where in the 2d window, with nothing selected right click above the trigger brush. Scroll down to target and select target_position. Oddly enough, don't use target_push. This entity will still work, but will cause the game to look for a missing sound file. The green cube shown selected in fig.8 should now appear.
 
@@ -151,7 +151,7 @@ Finally, we need to ensure items don't get left at the bottom of the pit (or spa
 
 *fig.15*
 
-Lets talk about the changes I've made our original room(fig.16 and figs 1 and 2)
+Let's discuss the changes I've made to our original room (fig.16 and figs 1 and 2)
 
 ![oldroom.jpg](images/oldroom.jpg)
 
@@ -165,7 +165,7 @@ Placing items is something of an art. More powerful items should be placed in su
 
 Our sample map lacks in the layout department. This design fault is intentional as the level needs to be simple, and because of the requirement to be able to convert it to a CTF level fairly easily. Time to move on then!
 
-Lets start to add some architecture!
+Let's start adding some architecture!
 
 ![arch3.jpg](images/arch3.jpg)
 
@@ -195,7 +195,7 @@ Flat walls are boring. Try to avoid large flat areas, where textures obviously r
 
 Figure 21 above shows how the wall sections can be fitted at the corners. Joints should be mitred to ensure the best results. You can select a group of brushes and clip across them all to ensure uniform cuts. Keep the grid as high as possible to minimise imprecise cutting. Note: if you make a wrong cut, Ctrl and z undoes the action. Some other important clipping shortcuts are Shift and Enter which reverses the cut selection and Ctrl and Enter which selects both sides of the cut.
 
-Figures 22 and 23 below show how verts should line up between the curved patch that makes the arch and the surrounding brush work. Remember brushes should meet at corners and vertices of patches should meet the vertices of the brushes they touch, otherwise 'sparklies', or t-junction errors will occur in game.
+Figures 22 and 23 below show how verts should line up between the curved patch that makes the arch and the surrounding brush work. Remember vertices of patches should meet the vertices of the brushes they touch; otherwise, 'sparklies' or t-junction errors will occur in-game.
 
 ![patchverts.jpg](images/patchverts.jpg)
 
@@ -215,7 +215,7 @@ Figure 24 below shows how a concentric trim has been added to the bevel cap. Tri
 
 *fig.25*
 
-Sometimes when you add patch trims even though vertices align perfectly in the editor, in game holes or tears appear when the geometry is rendered. These are known as LOD (Level of Detail) cracks. These errors are caused by the Q3 code itself in the way it calculates the drawing of curves. Small LOD cracks can be stitched by the game, but some will be quite visible. Luckily there is a solution. Through the use of Ydnar's mighty Q3map2 it is possible to convert compiled .map files into .ase model files. As models are rendered differently by Q3, they do not suffer LOD cracking. Fig.26 and Fig.27 show 2 areas where .ase models have been used to solve this problem. Fig.26 shows an endcap with patch mesh trim that cracked, Fig.27 shows a group of vertex edited square cylinders that also exhibited this problem. I should point out that using square cylinders can be expensive in tris. Often other geometry gets embedded inside part of a cylinder or square cylinder, wasting tris. Z-fighting will tend not to occur in game as the player can not see inside the cylinders. Using 4 (or more or less) patch meshes to do the same job as a square cylinder would be much less wasteful in valuable tris, as the patches could be edited so that  no overdraw occurs. In certain places I would choose a square cylinder over patches as in spite of their problems when drawn in game they have a lovely smooth and rounded appearance to their edges, which patches do not have.
+Sometimes when you add patch trims, even though vertices align perfectly in the editor, in-game holes or tears appear when the geometry is rendered. These are known as LOD (Level of Detail) cracks. These errors are caused by the Q3 code itself in the way it calculates the drawing of curves. Small LOD cracks can be stitched by the game, but some will be quite visible. Luckily there is a solution. Through the use of Ydnar's mighty Q3map2 it is possible to convert compiled .map files into .ase model files. As models are rendered differently by Q3, they do not suffer LOD cracking. Fig.26 and Fig.27 show 2 areas where .ase models have been used to solve this problem. Fig.26 shows an endcap with patch mesh trim that cracked, Fig.27 shows a group of vertex edited square cylinders that also exhibited this problem. I should point out that using square cylinders can be expensive in tris. Often other geometry gets embedded inside part of a cylinder or square cylinder, wasting tris. Z-fighting will tend not to occur in-game, as the player cannot see inside the cylinders. Using 4 (or more or less) patch meshes to do the same job as a square cylinder would be much less wasteful in valuable tris, as the patches could be edited so that  no overdraw occurs. In certain places I would choose a square cylinder over patches, as in spite of their problems when drawn in-game, they have a lovely smooth and rounded appearance to their edges, which patches do not have.
 
 ![ase1.jpg](images/ase1.jpg)
 

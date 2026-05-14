@@ -1,6 +1,6 @@
 # Converting the level for CTF
 
-At several points throughout this series of tutorials it has been mentioned that the map is intended to be converted to a Capture The Flag Level. This section deals with that process.
+Throughout this series of tutorials, it has been mentioned that the map is intended to be converted to a Capture The Flag level. This section deals with that process.
 
 There are some utilities available that are supposed to automate the cloning and rotating of levels in order create the archetypal symmetrical CTF level. This article will discuss how to complete that process by hand. From the outset, the important of saving the map under different names at points throughout the process can not be stressed enough. GTK does not enjoy moving and rotating large sections of a map and might well give up and crash at various points. Fig.1 below, shows the mirrored level we are intending to create.
 
@@ -8,7 +8,7 @@ There are some utilities available that are supposed to automate the cloning and
 
 *fig.1*
 
-Make certain you have nothing filter off. Before we make a mass selection, select and hide geometry on the existing base side that already exists in the area we are intending to place the cloned base. Delete the closed door ways that blocked of the un-built routes in the FFA version of the map.Draw out a large brush over the existing base (fig.2), then press the select inside button on the tool bar. Press i to invert the selection, then h to hide. Tidy up the parts of the base we want to select, hiding each brush that we do not want to select. When only the parts of the base we require are left, press i to select all (fig.3) and un-hide the rest of the map. Now for the tricky bit, hit the space bar to clone the base. Switch to top down view, if you haven't already. Rotate the selection 180 degrees. Hopefully GTK will not have crashed at this point.
+Make certain nothing is filtered off. Before we make a mass selection, select and hide geometry on the existing base side that already exists in the area where we intend to place the cloned base. Delete the closed doorways that blocked the un-built routes in the FFA version of the map.Draw out a large brush over the existing base (fig.2), then press the select inside button on the tool bar. Press i to invert the selection, then h to hide. Hide the parts of the base we don't want to select, keeping only the brushes we do want. When only the parts of the base we require are left, press i to select all (fig.3) and un-hide the rest of the map. Now for the tricky bit, hit the space bar to clone the base. Switch to top down view, if you haven't already. Rotate the selection 180 degrees. Hopefully GTK will not have crashed at this point.
 
 ![select.jpg](images/select.jpg)
 
@@ -30,7 +30,7 @@ Having cloned and repositioned the base you will discover that the models, altho
 
 *fig.5*
 
-Now we have 2 neutral coloured bases. Not much good for red and blue teamed CTF games. Blue and red versions of the textures used, or suitable replacements will need to be applied (fig.6). Again, selecting an area by the select inside button, then using texture find/replace is a fast way of doing this. The only long winded part of the process in the sample map was needing to make 2 new .ase models for the bases as it is not possible to retexture the neutral coloured models like normal brushes. To add to the overall effect, the colour of the base light entities should also be changed to reflect the teams colour. Target_location messages should also be altered.
+Now we have 2 neutral coloured bases. Not much good for red and blue teamed CTF games. Blue and red versions of the textures used, or suitable replacements will need to be applied (fig.6). Again, selecting an area by the select inside button, then using texture find/replace is a fast way of doing this. The only long-winded part of the process in the sample map was needing to make 2 new .ase models for the bases, as it is not possible to retexture the neutral-coloured models like normal brushes. To add to the overall effect, the color of the base light entities should also be changed to reflect the team colors. Target_location messages should also be altered.
 
 ![basecolour.jpg](images/basecolour.jpg)
 
